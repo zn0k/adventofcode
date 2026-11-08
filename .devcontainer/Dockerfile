@@ -1,6 +1,6 @@
-FROM mcr.microsoft.com/devcontainers/python:1-3.12-bullseye
+FROM mcr.microsoft.com/devcontainers/python:3.15-trixie
 
-RUN apt update
+RUN apt-get update && apt-get clean
 
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
