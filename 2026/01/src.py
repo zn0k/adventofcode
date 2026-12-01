@@ -3,19 +3,19 @@ from collections import Counter
 
 # read in numbers
 with open(sys.argv[1], "r") as f: 
-  nums = [l.strip() for l in f.readlines()]
+  nums = [int(l.strip()) for l in f.readlines()]
 
-# count item occurrences
-counts = Counter(nums)
+# count item occurrences, sorted by most common
+counts = Counter(nums).most_common()
 
-# multiply the top 3
-part1 = 1
-for num, _ in counts.most_common(3):
-    part1 *= int(num)
-print(f"Part 1: {part1}")
+# get the product of the first elements of a list of tuples
+def prod(nums):
+    p = 1
+    for num, _ in nums:
+        p *= num
+    return p
 
-# and the bottom 3
-part2 = 1
-for num, _ in counts.most_common()[:-4:-1]:
-    part2 *= int(num)
-print(f"Part 2: {part2}")
+# get the products of the top 3 and bottom 3
+part1 = prod(counts[0:3])
+part2 = prod(counts[:-4:-1])
+print(f"Part 1: {part1}\nPart 2: {part2}")
